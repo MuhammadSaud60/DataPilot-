@@ -90,5 +90,6 @@ def describe(df):
     return {
         "columns": list(df.columns),
         "rows": len(df),
-        "preview": df.head(5).astype(str).to_dict(orient="records"),
+        "preview": df.head(10).astype(str).to_dict(orient="records"),
+        "types": {c: str(df[c].dtype) for c in df.columns},
     }
